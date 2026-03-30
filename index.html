@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VibeCheck — AI Mood Music Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <nav>
+      <span class="logo">vibe<em>check</em></span>
+      <div class="nav-right">
+        <button class="history-toggle-btn" id="historyToggleBtn" onclick="toggleHistoryPanel()">
+          <span>📅</span> Mood History
+        </button>
+        <span class="tagline-nav">AI · Mood · Music</span>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">✦ tell us how you feel</p>
+      <h1>Your mood.<br/><em>Your soundtrack.</em></h1>
+      <p class="hero-sub">Type anything — a feeling, a memory, a vibe. We'll decode your emotional frequency, craft a playlist, and let you watch the music instantly.</p>
+    </div>
+  </header>
+
+  <!-- INPUT SECTION -->
+  <section class="input-section">
+    <div class="input-card">
+      <label class="input-label">How are you feeling right now?</label>
+      <textarea id="moodInput" placeholder="e.g. I feel like dancing alone in my room at 2am with the city lights outside... or just 'sad' works too ✦"></textarea>
+      <div class="input-footer">
+        <span class="char-count" id="charCount">0 / 300</span>
+        <button class="vibe-btn" id="vibeBtn" onclick="generateVibe()">
+          <span class="btn-text">Read My Vibe</span>
+          <span class="btn-icon">✦</span>
+        </button>
+      </div>
+    </div>
+    <!-- Loader -->
+    <div class="loader-wrap" id="loader">
+      <div class="equalizer">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p id="loaderMsg">Tuning into your frequency...</p>
+    </div>
+  </section>
+
+  <!-- OUTPUT -->
+  <section id="output"></section>
+
+  <!-- HISTORY PANEL (slide-in) -->
+  <div class="history-overlay" id="historyOverlay" onclick="toggleHistoryPanel()"></div>
+  <aside class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <h3>Mood History</h3>
+      <button class="history-close" onclick="toggleHistoryPanel()">✕</button>
+    </div>
+    <div class="history-calendar" id="historyCalendar"></div>
+    <div class="history-list" id="historyList"></div>
+    <button class="clear-history-btn" onclick="clearHistory()">Clear All History</button>
+  </aside>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-overlay" id="shareModal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Your Vibe Card</h3>
+        <button class="modal-close" onclick="closeShareModal()">✕</button>
+      </div>
+      <canvas id="vibeCanvas" width="800" height="500"></canvas>
+      <div class="modal-actions">
+        <button class="download-btn" onclick="downloadVibeCard()">⬇ Download PNG</button>
+        <button class="modal-cancel" onclick="closeShareModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>vibecheck ✦ powered by AI · YouTube · Canvas</span>
+  </footer>
+
+  <!-- JS FILES IN ORDER -->
+  <script src="js/api.js"></script>
+  <script src="js/youtube.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
