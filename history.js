@@ -1,13 +1,9 @@
-// ══════════════════════════════════════════
-//  history.js — Mood History & Calendar
-//  Tech: localStorage API (100% free, offline)
-//  Stores vibe history, renders calendar heatmap
-// ══════════════════════════════════════════
+
 
 const HISTORY_KEY = 'vibecheck_history';
-const MAX_HISTORY = 90; // keep last 90 entries
+const MAX_HISTORY = 90; 
 
-// ── Save a vibe to localStorage
+
 function saveVibeToHistory(moodInput, vibeData) {
   const history = getHistory();
   const entry = {
@@ -19,13 +15,13 @@ function saveVibeToHistory(moodInput, vibeData) {
     bannerColors: vibeData.bannerColors,
     intensity: vibeData.intensity
   };
-  history.unshift(entry); // newest first
-  // Trim to max
+  history.unshift(entry); 
+  
   if (history.length > MAX_HISTORY) history.splice(MAX_HISTORY);
   localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
 }
 
-// ── Get all history from localStorage
+
 function getHistory() {
   try {
     return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
@@ -34,14 +30,14 @@ function getHistory() {
   }
 }
 
-// ── Clear all history
+
 function clearHistory() {
   if (!confirm('Clear all mood history? This cannot be undone.')) return;
   localStorage.removeItem(HISTORY_KEY);
   renderHistoryPanel();
 }
 
-// ── Toggle the history panel open/close
+
 function toggleHistoryPanel() {
   const panel = document.getElementById('historyPanel');
   const overlay = document.getElementById('historyOverlay');
@@ -57,20 +53,20 @@ function toggleHistoryPanel() {
   }
 }
 
-// ── Render the full history panel (calendar + list)
+
 function renderHistoryPanel() {
   renderCalendar();
   renderHistoryList();
 }
 
-// ── Render 30-day calendar heatmap
+
 function renderCalendar() {
   const container = document.getElementById('historyCalendar');
   if (!container) return;
 
   const history = getHistory();
 
-  // Build a map of date -> entry
+  
   const dateMap = {};
   history.forEach(entry => {
     const d = new Date(entry.date);
@@ -78,7 +74,7 @@ function renderCalendar() {
     if (!dateMap[key]) dateMap[key] = entry;
   });
 
-  // Generate last 35 days
+  
   const days = [];
   for (let i = 34; i >= 0; i--) {
     const d = new Date();
@@ -103,9 +99,9 @@ function renderCalendar() {
   `;
 }
 
-function scrollToNothing() {} // placeholder for cal-day click
+function scrollToNothing() {} 
 
-// ── Render history list
+
 function renderHistoryList() {
   const container = document.getElementById('historyList');
   if (!container) return;
