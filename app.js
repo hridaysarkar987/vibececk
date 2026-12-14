@@ -1,28 +1,23 @@
-// ══════════════════════════════════════════
-//  app.js — Main App Logic
-//  Glues together: api.js, youtube.js, canvas.js, history.js
-// ══════════════════════════════════════════
-
-// ── Cursor glow
 document.addEventListener('mousemove', e => {
   const glow = document.getElementById('cursorGlow');
-  if (glow) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }
+  if (glow) {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  }
 });
 
-// ── Char counter
 const moodInput = document.getElementById('moodInput');
+
 moodInput.addEventListener('input', () => {
   const len = Math.min(moodInput.value.length, 300);
   if (moodInput.value.length > 300) moodInput.value = moodInput.value.slice(0, 300);
   document.getElementById('charCount').textContent = `${len} / 300`;
 });
 
-// ── Enter shortcut
 moodInput.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.ctrlKey) generateVibe();
 });
 
-// ── Loader messages
 const loaderMsgs = [
   'Tuning into your frequency...',
   'Decoding your emotional signal...',
@@ -30,6 +25,7 @@ const loaderMsgs = [
   'Curating the perfect vibe...',
   'Searching the archives...'
 ];
+
 let loaderInterval;
 
 function showLoader() {
@@ -40,19 +36,18 @@ function showLoader() {
     document.getElementById('loaderMsg').textContent = loaderMsgs[i];
   }, 2000);
 }
+
 function hideLoader() {
   document.getElementById('loader').classList.remove('visible');
   clearInterval(loaderInterval);
 }
 
-// ── Render full output
 function renderVibe(data, userInput) {
   const output = document.getElementById('output');
 
-  const bg = `linear-gradient(135deg, ${(data.bannerColors || ['#1a1a2e','#0f3460']).join(', ')})`;
+  const bg = `linear-gradient(135deg, ${(data.bannerColors || ['#1a1a2e', '#0f3460']).join(', ')})`;
   const tc = data.textColor || '#ffffff';
 
-  // Playlist HTML — each item triggers YouTube playback
   const playlistHTML = (data.playlist || []).map((t, i) => `
     <li onclick="playTrack('youtubeContainer', '${escAttr(t.track)}', '${escAttr(t.artist)}')">
       <span class="track-num">${String(i + 1).padStart(2, '0')}</span>
@@ -66,7 +61,6 @@ function renderVibe(data, userInput) {
   const atmHTML = (data.atmosphere || []).map(item => `<li>${esc(item)}</li>`).join('');
 
   output.innerHTML = `
-    <!-- Mood Banner -->
     <div class="mood-banner" style="background:${bg}; color:${tc}">
       <div class="mood-banner-inner">
         <span class="mood-emoji">${data.moodEmoji}</span>
@@ -76,19 +70,16 @@ function renderVibe(data, userInput) {
       </div>
     </div>
 
-    <!-- Action buttons -->
     <div class="action-row">
       <button class="share-btn" onclick="openShareModal()">🎨 Download Vibe Card</button>
       <button class="reset-btn-sm" onclick="resetVibe()">✦ New Vibe</button>
     </div>
 
-    <!-- Quote -->
     <div class="quote-card">
       <div class="quote-text">"${esc(data.quote)}"</div>
       <div class="quote-author">— ${esc(data.quoteAuthor)}</div>
     </div>
 
-    <!-- YouTube Player -->
     <div class="youtube-section">
       <div class="youtube-title">🎵 Now Playing — click any track to switch</div>
       <div id="youtubeContainer">
@@ -98,16 +89,13 @@ function renderVibe(data, userInput) {
       </div>
     </div>
 
-    <!-- Cards Grid -->
     <div class="cards-grid">
-      <!-- Playlist -->
       <div class="card">
         <span class="card-icon">🎵</span>
         <div class="card-title">Your Playlist</div>
         <ul class="track-list">${playlistHTML}</ul>
       </div>
 
-      <!-- Right column -->
       <div style="display:flex;flex-direction:column;gap:1.25rem">
         <div class="card">
           <span class="card-icon">✦</span>
@@ -128,15 +116,14 @@ function renderVibe(data, userInput) {
     </div>
   `;
 
-  // Auto-play first track
   autoPlayFirst('youtubeContainer', data.playlist);
 
   output.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// ── Main generate function
 async function generateVibe() {
   const mood = moodInput.value.trim();
+
   if (!mood) {
     moodInput.focus();
     moodInput.style.borderColor = 'rgba(255,93,179,.6)';
@@ -154,13 +141,8 @@ async function generateVibe() {
 
     hideLoader();
 
-    // Store for canvas
     setVibeDataForCanvas(data);
-
-    // Save to history
     saveVibeToHistory(mood, data);
-
-    // Render
     renderVibe(data, mood);
 
   } catch (err) {
@@ -176,7 +158,6 @@ async function generateVibe() {
   }
 }
 
-// ── Reset
 function resetVibe() {
   document.getElementById('output').innerHTML = '';
   moodInput.value = '';
@@ -184,10 +165,10 @@ function resetVibe() {
   document.querySelector('.input-section').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ── Escape helpers to prevent XSS
 function esc(str) {
-  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
 function escAttr(str) {
   return String(str || '').replace(/'/g, "\\'").replace(/"/g, '\\"');
 }
