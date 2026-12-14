@@ -1,17 +1,13 @@
-// ══════════════════════════════════════════
-//  canvas.js — Vibe Card Generator
-//  Tech: HTML5 Canvas API (100% free, no API needed)
-//  Draws a beautiful shareable image card
-// ══════════════════════════════════════════
+
 
 let currentVibeData = null;
 
-// Store vibe data for card generation
+
 function setVibeDataForCanvas(data) {
   currentVibeData = data;
 }
 
-// Main function — draws the full vibe card onto the canvas
+
 function drawVibeCard(data) {
   const canvas = document.getElementById('vibeCanvas');
   const ctx = canvas.getContext('2d');
@@ -19,14 +15,14 @@ function drawVibeCard(data) {
   canvas.width = W;
   canvas.height = H;
 
-  // ── Background gradient from banner colors
+
   const grad = ctx.createLinearGradient(0, 0, W, H);
   const colors = data.bannerColors || ['#1a1a2e', '#16213e', '#0f3460'];
   colors.forEach((c, i) => grad.addColorStop(i / (colors.length - 1), c));
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // ── Noise overlay for texture
+
   ctx.save();
   ctx.globalAlpha = 0.04;
   for (let i = 0; i < 8000; i++) {
@@ -38,33 +34,31 @@ function drawVibeCard(data) {
   }
   ctx.restore();
 
-  // ── Dark overlay at bottom for text readability
+  
   const bottomGrad = ctx.createLinearGradient(0, H * 0.45, 0, H);
   bottomGrad.addColorStop(0, 'rgba(0,0,0,0)');
   bottomGrad.addColorStop(1, 'rgba(0,0,0,0.55)');
   ctx.fillStyle = bottomGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // ── Text color
+
   const tc = data.textColor || '#ffffff';
 
-  // ── Emoji (large, top left)
   ctx.font = '72px serif';
   ctx.fillText(data.moodEmoji || '✨', 52, 100);
 
-  // ── Mood Name
+  
   ctx.fillStyle = tc;
   ctx.font = 'italic 700 54px "Georgia", serif';
   ctx.fillText(data.moodName || 'Your Vibe', 52, 175);
 
-  // ── Mood Description
+  
   ctx.fillStyle = tc;
   ctx.globalAlpha = 0.75;
   ctx.font = '400 18px "Arial", sans-serif';
   wrapText(ctx, data.moodDescription || '', 52, 210, W - 104, 26);
   ctx.globalAlpha = 1;
 
-  // ── Intensity badge
   const badgeX = 52, badgeY = 245;
   ctx.fillStyle = 'rgba(0,0,0,0.3)';
   roundRect(ctx, badgeX, badgeY, 140, 30, 15);
@@ -75,7 +69,7 @@ function drawVibeCard(data) {
   ctx.fillText(`◉ ${(data.intensity || 'Medium').toUpperCase()}`, badgeX + 12, badgeY + 20);
   ctx.letterSpacing = '0px';
 
-  // ── Divider line
+
   ctx.strokeStyle = `${tc}30`;
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -83,7 +77,7 @@ function drawVibeCard(data) {
   ctx.lineTo(W - 52, 295);
   ctx.stroke();
 
-  // ── Playlist (right side)
+
   const playlist = data.playlist || [];
   ctx.fillStyle = tc;
   ctx.globalAlpha = 0.5;
@@ -94,19 +88,18 @@ function drawVibeCard(data) {
   playlist.slice(0, 5).forEach((t, i) => {
     const y = 165 + i * 38;
 
-    // track number
+ 
     ctx.fillStyle = tc;
     ctx.globalAlpha = 0.4;
     ctx.font = '400 11px monospace';
     ctx.fillText(String(i + 1).padStart(2, '0'), W - 280, y);
     ctx.globalAlpha = 1;
 
-    // track name
+  
     ctx.fillStyle = tc;
     ctx.font = '600 14px "Arial", sans-serif';
     ctx.fillText(truncateText(t.track, 24), W - 255, y);
 
-    // artist
     ctx.fillStyle = tc;
     ctx.globalAlpha = 0.55;
     ctx.font = '400 11px "Arial", sans-serif';
@@ -114,7 +107,6 @@ function drawVibeCard(data) {
     ctx.globalAlpha = 1;
   });
 
-  // ── Color palette swatches (bottom)
   const palette = data.palette || [];
   const swatchW = (W - 104) / Math.max(palette.length, 1);
   palette.forEach((color, i) => {
@@ -123,7 +115,7 @@ function drawVibeCard(data) {
     ctx.fill();
   });
 
-  // ── Quote (bottom left)
+
   ctx.fillStyle = tc;
   ctx.globalAlpha = 0.7;
   ctx.font = 'italic 400 14px "Georgia", serif';
@@ -133,7 +125,7 @@ function drawVibeCard(data) {
   ctx.fillText(`— ${data.quoteAuthor || ''}`, 52, H - 35);
   ctx.globalAlpha = 1;
 
-  // ── Branding watermark
+
   ctx.fillStyle = tc;
   ctx.globalAlpha = 0.3;
   ctx.font = '700 13px "Arial", sans-serif';
@@ -141,7 +133,7 @@ function drawVibeCard(data) {
   ctx.globalAlpha = 1;
 }
 
-// ── Open the share modal and draw the card
+
 function openShareModal() {
   if (!currentVibeData) return;
   const modal = document.getElementById('shareModal');
@@ -153,7 +145,7 @@ function closeShareModal() {
   document.getElementById('shareModal').style.display = 'none';
 }
 
-// ── Download the canvas as PNG
+
 function downloadVibeCard() {
   const canvas = document.getElementById('vibeCanvas');
   const link = document.createElement('a');
@@ -162,7 +154,7 @@ function downloadVibeCard() {
   link.click();
 }
 
-// ── Helpers
+
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
