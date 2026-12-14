@@ -1,9 +1,4 @@
-// ══════════════════════════════════════════
-//  api.js — AI mood analysis via OpenRouter
-//  Tech: Fetch API, OpenRouter (free tier)
-// ══════════════════════════════════════════
-
-const OPENROUTER_API_KEY = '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'; // 👈 Replace with your key from openrouter.ai
+const OPENROUTER_API_KEY = 'MyAPIKey';
 
 const AI_MODEL = 'anthropic/claude-sonnet-4-5';
 
@@ -62,5 +57,6 @@ async function fetchVibeFromAI(mood) {
 
   const rawText = data.choices?.[0]?.message?.content || '';
   const clean = rawText.replace(/```json|```/g, '').trim();
+
   return JSON.parse(clean);
 }
