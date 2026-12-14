@@ -1,15 +1,10 @@
-// ══════════════════════════════════════════
-//  youtube.js — YouTube search & embed
-//  Tech: YouTube Data API v3 (free, 10,000 units/day)
-//  Get your FREE key: console.cloud.google.com
-//    → Enable "YouTube Data API v3" → Create API Key
-// ══════════════════════════════════════════
 
-const YOUTUBE_API_KEY = 'AIzaSyBWL2xenPPftHLUQxkcQAS-M9O-nMlUODw'; // 👈 Replace with your free key
+
+const YOUTUBE_API_KEY = 'MyApi'; 
 
 let currentVideoId = null;
 
-// Search YouTube for a track and return the first video ID
+
 async function searchYouTube(track, artist) {
   const query = encodeURIComponent(`${track} ${artist} official`);
   const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${query}&type=video&maxResults=1&key=${YOUTUBE_API_KEY}`;
@@ -22,7 +17,7 @@ async function searchYouTube(track, artist) {
   return videoId || null;
 }
 
-// Render a YouTube embed inside the container element
+
 function embedYouTube(containerId, videoId, trackName, artist) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -41,12 +36,12 @@ function embedYouTube(containerId, videoId, trackName, artist) {
   `;
 }
 
-// Called when user clicks a track in the playlist
+
 async function playTrack(containerId, track, artist) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  // Show searching state
+  
   container.innerHTML = `
     <div class="youtube-searching">
       <span>🔍</span> Searching for "${track}" by ${artist}...
@@ -55,7 +50,7 @@ async function playTrack(containerId, track, artist) {
 
   try {
     if (YOUTUBE_API_KEY === 'YOUR_YOUTUBE_API_KEY_HERE') {
-      // No API key — show fallback message with YouTube search link
+   
       const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(track + ' ' + artist)}`;
       container.innerHTML = `
         <div class="youtube-error">
@@ -85,7 +80,7 @@ async function playTrack(containerId, track, artist) {
   }
 }
 
-// Auto-play the first track in the playlist
+
 async function autoPlayFirst(containerId, playlist) {
   if (!playlist?.length) return;
   const first = playlist[0];
